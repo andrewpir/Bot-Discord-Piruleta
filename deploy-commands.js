@@ -1,24 +1,33 @@
-const { REST, Routes } = require("discord.js");
-
+import { REST, Routes } from "discord.js";
+import fs from 'fs'
+import path from 'path'
+import { fileURLToPath } from 'url';
+import dotenv from 'dotenv';
 //dotenv
-const dotenv = require('dotenv');
+
 dotenv.config();
 const { TOKEN, CLIENT_ID, GUILD_ID } = process.env;
 
-
-
 //import de commands
-const fs = require('node:fs')
-const path = require('node:path')
-const commandsPath = path.join(__dirname, "commands");
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename)
+
+const commandsPath = path.join(__dirname, "./src/commands");
 const commandsFiles = fs.readdirSync(commandsPath).filter(file => file.endsWith('.js'));
 console.log(commandsFiles)
 
 const commands = [];
 
 for (const file of commandsFiles) {
-    const command = require(`./commands/${file}`);
-    commands.push(command.data.toJSON());
+    const filePath = `file://${path.join(commandsPath, file)}`;
+    
+    const { default: command } = await import(filePath);
+    
+    if ('data' in command && 'execute' in command) {
+        commands.push(command.data.toJSON());
+    } else {
+        console.log(`[AVISO] O comando em ${file} está faltando "data" ou "execute".`);
+    }
 }
 
 //instancia REST

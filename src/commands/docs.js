@@ -1,4 +1,4 @@
-const { SlashCommandBuilder, ActionRowBuilder, StringSelectMenuBuilder, Component } = require("discord.js")
+import { SlashCommandBuilder, ActionRowBuilder, StringSelectMenuBuilder, Component } from "discord.js";
 
 const row = new ActionRowBuilder()
     .addComponents(
@@ -28,7 +28,7 @@ const row = new ActionRowBuilder()
             )
     )
 
-module.exports = {
+export default {
     data: new SlashCommandBuilder()
         .setName("docs")
         .setDescription("Acesse a documentação da tecnologia que quiser"),

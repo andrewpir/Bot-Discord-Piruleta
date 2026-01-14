@@ -1,6 +1,6 @@
-const { SlashCommandBuilder } = require("discord.js")
+import { SlashCommandBuilder } from "discord.js";
 
-module.exports = {
+export default {
     data: new SlashCommandBuilder()
         .setName("playlist")
         .setDescription("Ouça a melhor playlist de estudos"),

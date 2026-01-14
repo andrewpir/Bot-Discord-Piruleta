@@ -1,4 +1,4 @@
-const { SlashCommandBuilder, EmbedBuilder } = require("discord.js")
+import { SlashCommandBuilder, EmbedBuilder } from "discord.js";
 
 const exampleEmbed = new EmbedBuilder()
 	.setColor("Orange")
@@ -22,7 +22,7 @@ const exampleEmbed = new EmbedBuilder()
 		{ name: '$ git pull', value: 'Baixa o histórico e incorpora as mudanças', inline: true },
 	)
 
-module.exports = {
+export default {
     data: new SlashCommandBuilder()
         .setName("git")
         .setDescription("Relembrar comandos do Git"),
