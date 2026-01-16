@@ -23,6 +23,18 @@ Bem vindo ao repositório do meu bot para Discord, esse é um bot feito para est
         <td>Responde "Pong!"</td>
     </tr>
     <tr>
+        <td>/docs</td>
+        <td>Acesse a documentação da tecnologia que quiser</td>
+    </tr>
+    <tr>
+        <td>/git</td>
+        <td>Relembrar comandos do Git</td>
+    </tr>
+    <tr>
+        <td>/playlist</td>
+        <td>playlist de estudos da Rafaella Ballerini</td>
+    </tr>
+    <tr>
         <td></td>
         <td></td>
     </tr>
@@ -31,6 +43,7 @@ Bem vindo ao repositório do meu bot para Discord, esse é um bot feito para est
 ---
 ## Funcionalidades Atuais
 * [x] sistema inicial com base no video [DESENVOLVENDO BOT...](https://youtu.be/zKOf1NGGStE) da Rafaella Ballerini.
+* [x] sistema de gerenciamento de interações funcionando para comandos slash, Menus, Botões e Modais.
 * [ ] 
 ---
 ## Implementações futuras
@@ -42,6 +55,13 @@ Bem vindo ao repositório do meu bot para Discord, esse é um bot feito para est
 * Criação de site para administração dos comandos
 * implementar sistema de player de musicas
 * implementar minigames
+
+---
+## Arquitetura de Interações
+
+O bot utiliza um sistema de delegação automática. Para criar novos menus ou botões:
+1. O `customId` deve seguir o padrão: `nomeDoComando-qualquerCoisa`.
+2. O arquivo do comando deve exportar uma função `async response(interaction)`.
 
 ---
 
