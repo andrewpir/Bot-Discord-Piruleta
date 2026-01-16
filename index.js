@@ -1,6 +1,6 @@
 import { Commandmanager } from './src/management/interactionmanager.js'
 
-import { Client, Events, GatewayIntentBits } from 'discord.js';
+import { Client, Events, GatewayIntentBits, Collection } from 'discord.js';
 
 import dotenv from 'dotenv';
 
@@ -10,6 +10,7 @@ dotenv.config();
 const { TOKEN } = process.env;
 
 const client = new Client({ intents: [GatewayIntentBits.Guilds] });
+client.commands = new Collection();
 
 //login do bot
 client.once(Events.ClientReady, (readyClient) => {
@@ -23,6 +24,6 @@ client.on(Events.InteractionCreate, async interaction => {
     //console.log(interaction)
     
 })
-
+console.log(client.commands)
 
 

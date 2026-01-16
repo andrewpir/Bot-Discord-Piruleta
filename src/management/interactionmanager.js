@@ -1,3 +1,4 @@
+
 import { fileURLToPath } from 'url';
 import { dirname } from 'path';
 const __filename = fileURLToPath(import.meta.url);
@@ -26,17 +27,13 @@ for (const file of commandsFiles) {
 
 export async function Commandmanager(interaction) {
     //await interaction.reply("testando o bot")
-    if (interaction.isStringSelectMenu()){
-        const selected = interaction.values[0]
-        if (selected == "javascript"){
-            await interaction.reply("Documentação do Javascript: https://developer.mozilla.org/en-US/docs/Web/JavaScript")
-        } else if (selected == "python"){
-            await interaction.reply("Documentação do Python: https://www.python.org")
-        } else if (selected == "csharp"){
-            await interaction.reply("Documentação do C#: https://learn.microsoft.com/en-us/dotnet/csharp/")
-        } else if (selected == "discordjs"){
-            await interaction.reply("Documentação do Discord.js: https://discordjs.guide/#before-you-begin")
+    if (interaction.isStringSelectMenu() || interaction.isButton()) {
+        const commandName = interaction.customId.split('-')[0];
+        const command = commands.get(commandName);
+        if (command && 'response' in command) {
+            await command.response(interaction);
         }
+            return;
     }
     if (!interaction.isChatInputCommand()) return
         const command = commands.get(interaction.commandName)
